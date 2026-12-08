@@ -6,6 +6,21 @@ def load_rows(path):
     with open(path) as f:
         return list(csv.DictReader(f))
 
+def load_env(path=".env"):
+    """Read KEY=VALUE lines from an .env file into a dict.
+
+    Blank lines and lines starting with '#' are ignored.
+    """
+    env = {}
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            env[key.strip()] = value.strip().strip("'\"")
+    return env
+
 def clean_rows(rows):
     """Drop rows whose temperature measurement is missing."""
     return [r for r in rows if r.get("temperature") not in (None, "")]
