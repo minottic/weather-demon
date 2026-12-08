@@ -4,6 +4,15 @@
             "Edit(/sensor_data.csv)"
         ]
     },
+    "sandbox": {
+        "enabled": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": {
+            "denyWrite": [
+                "./sensor_data.csv"
+            ]
+        }
+    },
     "hooks": {
         "PreToolUse": [
             {
