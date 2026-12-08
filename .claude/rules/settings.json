@@ -1,0 +1,11 @@
+{
+    "permissions": {
+        "allow": ["Bash(pytest *)", "Bash(git *)"],
+        "ask": ["Bash(git push *)"],
+        "deny": [
+            "Edit(sensor_data.csv)", 
+            "Read(.env*)", "Edit(.env*)", 
+            "Read(*.pem)", "Read(*.key)"
+        ]
+    }
+}
